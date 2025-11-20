@@ -106,6 +106,7 @@ class ObjectPocket(PathPocketBase.ObjectPocket):
                         if wire.isClosed():
                             all_section_wires.append(wire)
                     except Exception:
+                        # ignore any wires that can't be built
                         pass
                 
                 # Filter out outer wire, keep remaining as boss wires
@@ -326,10 +327,7 @@ class ObjectPocket(PathPocketBase.ObjectPocket):
         else:
             Path.Log.debug("  -type(face.Surface): {}".format(type(face.Surface)))
             return False
-
-
 # Eclass
-
 
 def SetupProperties():
     setup = PathPocketBase.SetupProperties()  # Add properties from PocketBase module
@@ -345,6 +343,4 @@ def Create(name, obj=None, parentJob=None):
     if obj is None:
         obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
     obj.Proxy = ObjectPocket(obj, name, parentJob)
-    return obj
-
     return obj
