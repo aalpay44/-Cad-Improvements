@@ -412,9 +412,9 @@ public:
     static double splineValue(double x, size_t k, unsigned int p, VEC_D& d, const VEC_D& flatknots);
 };
 
-  class SketcherExport OffsetCurve: public Curve
-  {
-  public:
+class SketcherExport OffsetCurve: public Curve
+{
+public:
     // parameters:
     double* offset;
 
@@ -429,7 +429,7 @@ public:
     int PushOwnParams(VEC_pD& pvec) override;
     void ReconstructOnNewPvec(VEC_pD& pvec, int& cnt) override;
     OffsetCurve* Copy() override;
-  };
+};
 
 }  // namespace GCS
 // NOLINTEND(readability-math-missing-parentheses)

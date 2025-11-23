@@ -132,7 +132,8 @@ public:
     inline bool isDimensional() const
     {
         return Type == Distance || Type == DistanceX || Type == DistanceY || Type == Radius
-            || Type == Diameter || Type == Angle || Type == SnellsLaw || Type == Weight || Type == Offset;
+            || Type == Diameter || Type == Angle || Type == SnellsLaw || Type == Weight
+            || Type == Offset;
     }
 
     /// utility function to swap the index in elements of the provided constraint from the

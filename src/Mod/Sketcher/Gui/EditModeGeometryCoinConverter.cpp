@@ -274,16 +274,12 @@ void EditModeGeometryCoinConverter::convert(const Sketcher::GeoListFacade& geoli
             );
             bsplineGeoIds.push_back(GeoId);
         }
-        else if (type == Part::GeomOffsetCurve::getClassTypeId()) { // add an offset curve
+        else if (type == Part::GeomOffsetCurve::getClassTypeId()) {  // add an offset curve
             convert<
                 Part::GeomOffsetCurve,
                 EditModeGeometryCoinConverter::PointsMode::InsertStartEnd,
                 EditModeGeometryCoinConverter::CurveMode::OpenCurve,
-                EditModeGeometryCoinConverter::AnalyseMode::BoundingBoxMagnitude>(
-                geom,
-                GeoId,
-                subLayerId
-            );
+                EditModeGeometryCoinConverter::AnalyseMode::BoundingBoxMagnitude>(geom, GeoId, subLayerId);
             setTracking(
                 GeoId,
                 coinLayer,

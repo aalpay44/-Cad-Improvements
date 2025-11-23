@@ -117,9 +117,10 @@ TEST_F(GeometryTest, testRestrictedCurveWhenModifyingOriginal)
     // Act
     Part::GeomRestrictedCurve restrCurve(arcOfCircle, 0., 1.);
     Base::Vector3d startOfRestrCurve {restrCurve.getStartPoint()};
-    Base::Vector3d endOfRestrCurve {restrCurve.getEndPoint()};;
+    Base::Vector3d endOfRestrCurve {restrCurve.getEndPoint()};
+    ;
     // TODO: Modify `arcOfCircle`
-    arcOfCircle.setRadius(2*radius);
+    arcOfCircle.setRadius(2 * radius);
 
     // Assert
     // TODO: Ensure the first/last parameters are exactly what they are supposed to be

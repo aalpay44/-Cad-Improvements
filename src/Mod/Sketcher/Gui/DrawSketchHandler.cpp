@@ -212,8 +212,7 @@ std::vector<Base::Vector2d> CurveConverter::toVector2D(const Part::Geometry* geo
     if (geometry->is<Part::GeomOffsetCurve>()) {
         const auto* offc = static_cast<const Part::GeomOffsetCurve*>(geometry);
         canBeFinitelySegmented = canBeFinitelySegmented
-            || (offc->getFirstParameter() != RealFirst()
-                && offc->getLastParameter() != RealLast());
+            || (offc->getFirstParameter() != RealFirst() && offc->getLastParameter() != RealLast());
     }
 
     if (geometry->is<Part::GeomLineSegment>()) {  // add a line

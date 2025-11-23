@@ -4914,22 +4914,22 @@ double GeomOffsetCurve::getOffset() const
 
 Base::Vector3d GeomOffsetCurve::getStartPoint() const
 {
-  double startParam = this->getFirstParameter();
-  if (startParam == RealFirst() || startParam == RealLast()) {
-    // TODO: should this be ValueError or something else?
-    throw Base::ValueError("GeomOffsetCurve::getStartPoint: curve is infinite");
-  }
-  return this->value(startParam);
+    double startParam = this->getFirstParameter();
+    if (startParam == RealFirst() || startParam == RealLast()) {
+        // TODO: should this be ValueError or something else?
+        throw Base::ValueError("GeomOffsetCurve::getStartPoint: curve is infinite");
+    }
+    return this->value(startParam);
 }
 
 Base::Vector3d GeomOffsetCurve::getEndPoint() const
 {
-  double endParam = this->getLastParameter();
-  if (endParam == RealFirst() || endParam == RealLast()) {
-    // TODO: should this be ValueError or something else?
-    throw Base::ValueError("GeomOffsetCurve::getEndPoint: curve is infinite");
-  }
-  return this->value(endParam);
+    double endParam = this->getLastParameter();
+    if (endParam == RealFirst() || endParam == RealLast()) {
+        // TODO: should this be ValueError or something else?
+        throw Base::ValueError("GeomOffsetCurve::getEndPoint: curve is infinite");
+    }
+    return this->value(endParam);
 }
 
 void GeomOffsetCurve::setHandle(const Handle(Geom_OffsetCurve) & c)
